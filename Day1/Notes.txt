@@ -1,0 +1,86 @@
+Types of ML:
+1.Supervised - [Regression , Classification];
+2.UnSupervised - [Clustering , Dimensional Reduction 
+                    Anamoly Detection , Association]
+3.Semi Supervised
+4.Reinforcement
+
+Supervised - Both the input and the putput is given such that if any new data comes then it could give them the answer or predict the output for that iinput
+
+Unsupervised - Mainly given the input then it reads the data on its own searching any patttern and seeing that these data looks same this clusters are same to detect some analomy or problem like odd one out
+
+Semi Supervised - You have a massive dataset, but only a small part of it is labeled. You use that small labeled part to train the model partially. Then, the model makes guesses on the unlabeled data. If it’s confident, it "labels" that data itself and feeds it back into the learning process.
+
+Reinforcement - An Agent (the AI) is placed in an environment and takes an Action. If the action is good, it gets a Reward (points, +1). If the action is bad, it gets a Punishment (game over, -1). The AI plays millions of times, trying to maximize its score.
+
+
+
+********************BATCH VS ONLINE LEARNING**************************
+
+Batch - We use the whole data to train the model. Mainly done in our offline system like local system caseu doing it on server is much more costlier.
+
+But it is static means once it learns anything it does'nt gets updated for any new data we  have to regularly update them also that's the main problem we have to regularly updaate them.
+
+Disadvantage - Lots of Data 
+               Hardware Limitation
+               Availability
+
+Online ML - WE host our model after testing on the server
+            then after deplyment they also dynamically learn from the new datas in the small batch.
+            Ex : YT feed changes after we watch something new.
+
+When to use ?
+1.Where there us a concept drift.
+2.Cost Effective
+3.Faster Solution
+
+
+How to Implement?
+Out of Core learning - If very large dataset then brak it into small chucks then we can train it on the online server model also .
+
+Disadvantage - 
+1.Tricky to use
+2.Risky
+
+****************Instance Vs Model Based Learning *****************
+
+Instance - Model whihc try to basically try to memorize the data and the 
+other the Model based learning is to find the based idea or the prociple for the output like that kind of
+
+****************Challenges in ML************************
+
+1. Data Collection - if no data then for any project then what ?
+2. Insufficient Data / Labbelled Data - if there is not enough data to train the model properly 
+3. Non Representative Data - if we have only have half data then the concluded model would be wrong 
+4. Poor Quality Data - missing values , outliers , many more errors in the data
+5. Irrevalent Feature - Garbage Value in the data of no use why is it there to make the model more bad (Garbage in Garbage Out)
+6. Overfitting - if the model when just memorize the data then in case of new data it would fail 
+7. Underfitting - if model is not gettting trained as per the dtaa points i mean it's not considering all the data points.
+8. Software Integration - 
+9. Offline Learning/ Deployment - 
+10. Cost Involved - Very Huge
+
+
+*************Application Of ML ********************
+
+1. Retail Market 
+2. Banking and Finance
+3. Transport - OLA
+4. Manufacturing - Tesla
+5. Consumer Internet - Twitter
+
+***************ML Development Cycle**************
+
+SDLC - Software Development Life Cycle
+MLDLC similarly to that gives us the guidelines like how do we have to make any model and everything
+
+1. Frame the Problem - Clear understanding of the problem , cost , whihc alogorithm , whihc model , batch or online laerning like those question
+2. Gathering Data - if we have the data like from kaggle then it's good alse we have to do the API calling or the WEB Scrapping 
+3. Data Preprocessing - processing the removing the outliers , removing the garbages value , duplicates , missing values , scaling the values 
+4. EDA (Exploratory Data Analysis) - Experiment with the data make relation make the data graph like mean , median  , kind of try to understand which datas are related how much it can affect other things like those 
+5. Feature Engineering and Selection - 
+6. Model Training , Evaluation , Selection - Model selection try to implement all then choose the best one
+7. Model Deployment - we convery those model files in the format of the APi through which we can get the result
+8. Testing - A/B trsting , Beta Testing like in games we have some beta version where some trusted prople play then and give the honest reviews regarding the bugs and etc
+9. Optimize - automated retraining with the new data kind of like that.
+
