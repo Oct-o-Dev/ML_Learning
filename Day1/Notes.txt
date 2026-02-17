@@ -84,3 +84,330 @@ MLDLC similarly to that gives us the guidelines like how do we have to make any 
 8. Testing - A/B trsting , Beta Testing like in games we have some beta version where some trusted prople play then and give the honest reviews regarding the bugs and etc
 9. Optimize - automated retraining with the new data kind of like that.
 
+**************************Tensors**************************
+
+Tensor = Nth dim. array
+N dim. = N axis = rank 
+also whihc is rank
+Shape = (row , column)
+Size = row * Column
+
+
+0-D Tensore - Scalar values that we say 
+                Ex: 
+1-D Tensor - [1 , 2 , 3, 4] also known as vector
+
+Note :- [1,2,3,4] it is 1D tenosr but 4D vector ok both is different tensor dim and vector Dim. 
+
+2-D Tenosr / Matrics - 
+
+3-D tensor - Cuboid 
+
+4-D Tensor - images color frames
+
+5-D Tenosrs - Collection of Videos
+
+**************Pandas Profiling *****************
+
+!pip install numba==0.56.4
+from pandas_profiling import ProfileReport
+prof = ProfileReport(df)
+prof.to_file(output_file='output.html')
+
+
+take different  dataset and do it now
+
+**************Feature Engineering *******************
+
+Feature engineering is the processs of using domain knowleadge 
+to extracrt feature fro mthe raw data . These features can be used to improve the 
+performance of the ml algorithm.
+
+
+Feature Engineering 
+
+1. Feature Transformation = Mising Values Imputation
+                            Handling Categorial Feature
+                            Outliers Detection
+                            Feature Scaling 
+
+2. Feature COnstruction
+
+3. Feature Selection 
+
+4. Feature Extraction - PCA , LDA 
+
+
+**************Standardization ******************
+
+Types of Feature Scaling - Standarization 
+                           Normalization
+
+
+Standarization - Also called as Z - score Normalization
+
+if we have a column Age and Salary now if we have to transform the data of the column age the what we do is 
+
+Xi_new = Xi - [X(mean)]/sigma(standard deviation);
+
+well but the impact on outliers due to standarization is nothing 
+also the graph plot for individually remains same
+
+Where to apply - K-means
+                 K-Nn 
+                 PCA
+                 ANN 
+                 Gradient Descent
+
+
+Where no need - Descision Tree 
+                Random Forest
+                XGBoost 
+                GBoost
+
+
+************Normalization*********************
+
+its a tech often applied as a part of data preparatiom for the machine leaning .
+The goal for the following is to change the values of numeric columns in the dataset to use a common scale ,
+without distorting differnces in the range of the values of losinf information
+
+Xi = (Xi - Xmin)/(Xmax - Xmin);
+
+
+***************Encoding Categorical Data ************
+
+Feature Engineering has these things : 
+
+1. Feature Transformation
+2. Encoding Categorical Data - Nominal
+                             - Categorical  
+
+
+One Hot ENcoding - 
+Column Transformer - 
+
+
+*********************Machine Learning Pipelines*****************
+
+SScikit learn pipelines - it chains togethier multiple steps so that the output of each step is used as the inpput for the next step
+
+************Function transform ***************
+
+Function Transform
+
+1. Log Transformation
+2. Reciprocal
+
+
+So normally if we are working on the linear regression type of datas then first we have to check that the data is normally distributed or not and if not then simply apply the power tranformation then accordinglly use box or the yeao tranformation ok
+
+ Power Transformation
+
+1. Box - Cox  = For positive numbers only 
+2. Yeo - Johnson Transformation = Adjustment of the Box - Cox but we can apply it om the negative numbers also.
+
+
+********************Encoding Numerical Features*********************
+
+Discretization - ita a process to trnasform continuous variable into descrete veriables by creating a set of intervals that span the range of the variables values . it is also called binning where bin is an  alternate name of interval 
+
+Types of Discretization
+
+1.Unsupervised - Equal Width 
+             - Equal Frequency
+             - K means binning
+
+2.Supervised   - Descision Tree binning
+
+3.Custom binning
+
+Binarization - we convert it in the binqry format 0 or 1 Ex: Taxable Slab or Not 
+Not used everywhere for speecific purpose only  
+
+******************Data Handling*************************
+
+Date and Time - 
+
+Handling Missing Valus - 1. Remove the whole row(Not prefered) 
+                         2. To fill it (Univarient and multivarient)
+
+Univarient = Numerical - Mean 
+                       - Random
+                       - End of Distributed Value
+             Categorical 
+                        - Most occuring 
+                        - Missing we can type there 
+
+Multivarient = KNN imputer
+               Iterative imputer 
+
+CAA(Complete Case Analysis) : If we can then we simply remove the whole row 
+
+Mean/Median Imputation : Adv - Simple 
+                             - Good for small missing values
+
+                      Disadv - Changes Distribution graph Shape
+                             - outliers
+                             - Can change the relation between the rows
+
+When to do = when data is missing completely at random 
+             when less data is missing 
+
+Random Imputation -
+
+KNN Imputer = We fill it with the numbers related to its neighbours
+
+********************Outliers*********************************
+
+How to detect - Normalization Distribution 
+
+Techinique - Z score
+           - IQR based filtering
+           - percentile
+           - Winserization
+
+Z - Score - In this what we do is we only apply it on the column whihc is normally distributed
+            so we find the min and max and the std deviation(sigma) of the column 
+            Now the outlier is the data below the min - 3 * signma and above max + 3 * sigma we remove those data and we removed the outliers then simply do what we need to do
+
+IQR Method - IQR = abs(Q1 - Q3) where Q1 is 25th percentile and Q3 is 75th percentile 
+             Min = Q1 - 1.5 * IQR and
+             Max = Q3 + 1.5 * IQR 
+
+             any value below min and above max is outlier 
+
+Percentile - above 99 and below 1 like a threshold kind of thing 
+              now we can either remove it or we can also cap it means replace it with the threshold data like for the max values replace with the 99 one and for the belo replpace with the min threshold 
+              That method is called Winsorization
+
+
+TO REDUCE THE DIMENSION OF THE DATASET WE HAVE TWO METHOD FEATURE SELECTION AND FEATURE EXTRACTION 
+AND PCA IS AN IMPORTANT METHOD OF FEATURE EXTRACTION 
+
+
+******************** PCA (Principle Component Analysis )****************
+
+it try to convert the higher dim. dataset to the lower dim. dataset 
+well in simplyy we choose those column where the spread of data or the variance is more for that column.
+
+**********************ML Algorithms****************************
+
+Linear Regression - well if we have more than one input column then we call it multiple linear regression .
+
+
+first we analyse whether the data we have is kind of linear or not 
+then linear regression try to give us the best fit line means such line which is close to almost all the points 
+understood.
+
+y = mx + b ;
+
+m = i - 1  to n E(summation) (Xi - X_mean)(Yi - y_mean) / i - 1 to n E(Summation)(Xi - X_mean)^2; 
+b
+Closed-form expression = if we can make it's mathematical formula not the approximation tech. like diff. or integration 
+Non-Closed expression = obviouslly where we use the diff. or integral Ex: Gradient descent method .
+
+
+For N - Dimensional plane the equation would be like:
+
+y = b0 + b1x1 + b2x2 + b3x3 ..... bnxn-1
+
+Multiple Regression = Yeah in simple it is for the case where we have more cases we have to consider also understood and the N dim equation is for this only 
+
+Gradient Descent - Its a another method for the linear regression when we have to ind the coeff whihc is those b's in th equation 
+                   cause for the large amount of dataset it will takee lots of time to calculate all those b's 
+                   in this we take a simple value of b then acording to our slope we increase or dec the value till we get the old and new with very less change then we can stop this operation
+
+                   beta_{new} = beta_{old} - alpha * Gradient
+                   OR , b = b_old - N or Learning_rate * slope;
+
+                   -beta_new= Your new, hopefully better, guess for the line.
+                   -beta_old = Your current guess.
+                   -Minus Sign (-) = We subtract because we want to go downhill (opposite the slope). If the slope goes up, we want to go back down.
+                   -alpha = The Learning Rate (your step size).    
+                   -Gradient = The steepness of the slope at your current position (calculated using derivatives).
+
+Types of Gradient Descent - Batch GD 
+                            Stochastic GD (When big data , when we have non - convex function  )
+                            Mini Batch GD 
+
+Polynomial Regression = when the data is non linear then we use this .    
+
+
+****************************BIAS VARIANCE TRADE-OFF*******************
+
+errors difference between the test and training data is variance.
+Low Bias then high Varaince 
+
+OverFittting - means its Low bias nd high variance . It tries to copy the pattern of the training data 
+Underfitting - High Bias and Low Variance. 
+
+
+When we need to do is Low Bias and Low Varainc this is our goal.
+
+*****************Logistic Regression*************************
+
+
+1. What is a Confusion Matrix?
+A Confusion Matrix is simply a 2x2 table that compares what your model Predicted against what the Actual Truth was.
+It breaks down every single guess your model made into one of four specific categories.
+Let's use a medical example to make this crystal clear.
+
+Positive (1): The patient has the disease.
+Negative (0): The patient is healthy.
+
+Here are the four quadrants of the matrix:
+
+The Two "Good" Quadrants (When the model is right)
+True Positive (TP): * Prediction: The model said "Sick."
+Reality: The patient is Sick.
+Result: Success! The patient gets treated.
+
+True Negative (TN): * Prediction: The model said "Healthy."
+Reality: The patient is Healthy.
+Result: Success! The patient goes home happy.
+
+The Two "Bad" Quadrants (When the model is wrong)
+False Positive (FP) - Also called a Type I Error: * Prediction: The model said "Sick."
+
+Reality: The patient is actually Healthy.
+Result: A False Alarm. The patient gets stressed and undergoes unnecessary tests, but they are physically fine.
+
+False Negative (FN) - Also called a Type II Error: * Prediction: The model said "Healthy."
+Reality: The patient is actually Sick.
+Result: A Dangerous Miss. The sick patient is sent home without treatment. This is the worst-case scenario.
+
+accuracy scopre = (TP + TN)/(TP + TN + FP + FN);
+
+Type 1 Error = FP (False Positive)
+Type 2 Error = FN (False Negative)
+
+When Accuracy is Misleading ? 
+
+= Imbalance Dataset 
+
+Accuracy = (TP + TN)/(TP + TN + FP + FN)
+
+
+Precision = TP/(TP + FP)
+Recall = TP/(TP + FN)
+
+
+1. What is the F1-Score?
+The F1-Score is the "master metric" for classification models, especially when you are dealing with imbalanced data. 
+It is a single number that combines both Precision and Recall into one unified score.
+
+
+F1 Score = 2 * (Precision*Recall) / (Precision + Recall);
+
+
+
+Summary of the Multi-Class Workflow:-
+
+Build your NxN Confusion Matrix.
+Isolate one class (e.g., Apple).
+Calculate TP (the diagonal), FP (the column sum minus TP), and FN (the row sum minus TP).
+Calculate Precision, Recall, and F1 for that specific class.
+Repeat for all other classes.
+Choose Macro, Micro, or Weighted averaging to report the final, overall scores.
+
