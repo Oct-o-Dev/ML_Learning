@@ -1,0 +1,25 @@
+*****************************Deep Learning******************
+
+What is deep learning ?
+
+it is a subfield of ai and ml . inspired by human brain.
+Dl attemps to draw similar conclusion as human would do by continuously analysing the data with given logic structure called Neural Network.
+
+
+DL vs ML
+
+1. Data dependency
+2. Hardware dependency
+3. Training Time
+4. Feature Selection
+5. Interpretability
+
+Moore's Law -: 
+
+**********************Types Of Neural Network*********************
+
+ 1. Multi Layer Perceptron -: 
+ 2. CNN 
+ 3. RNN 
+ 4. Auto Encoders
+ 5. GAN 
